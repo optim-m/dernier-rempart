@@ -1,0 +1,145 @@
+{
+ "sheets": {
+  "explosion": {
+   "cols": 8,
+   "rows": 8,
+   "fps": 50,
+   "loop": false,
+   "additive": false,
+   "note": "boule de feu puis fumée noire ; fin transparente ; ne pas teinter en sombre (feu dans RVB) ; rot conseillée ±0.5 rad",
+   "file": "explosion.webp",
+   "width": 2048,
+   "height": 2048,
+   "frames": 64
+  },
+  "smoke": {
+   "cols": 8,
+   "rows": 8,
+   "fps": 36,
+   "loop": false,
+   "additive": false,
+   "tint": true,
+   "note": "bouffée neutre teintable, luminance moyenne ~0.45 linéaire ; rotation libre",
+   "file": "smoke.webp",
+   "width": 1024,
+   "height": 1024,
+   "frames": 64
+  },
+  "fire": {
+   "cols": 8,
+   "rows": 8,
+   "fps": 30,
+   "loop": true,
+   "additive": true,
+   "note": "flammes montantes bouclables, base en bas de case (y≈0.85), rester vertical (rot ±0.3)",
+   "file": "fire.webp",
+   "width": 1024,
+   "height": 1024,
+   "frames": 64
+  },
+  "blast": {
+   "cols": 8,
+   "rows": 4,
+   "fps": 36,
+   "loop": false,
+   "additive": false,
+   "note": "explosif brisant : éclair, jets radiaux, fumée brune ; sol à up≈0.42 ; ne pas teinter en sombre",
+   "file": "blast.webp",
+   "width": 2048,
+   "height": 1024,
+   "frames": 32
+  },
+  "burst": {
+   "cols": 8,
+   "rows": 4,
+   "fps": 22,
+   "loop": false,
+   "additive": false,
+   "tint": true,
+   "note": "gerbe de terre teintable : 0-15 haute (obus), 16-31 éventail bas ; point d'impact en bas (up=0.72) ; rester vertical",
+   "haut": [
+    0,
+    15
+   ],
+   "bas": [
+    16,
+    31
+   ],
+   "file": "burst.webp",
+   "width": 2048,
+   "height": 1024,
+   "frames": 32
+  },
+  "muzzle": {
+   "cols": 4,
+   "rows": 4,
+   "fps": 0,
+   "loop": false,
+   "additive": true,
+   "note": "0-3 étoile vue de face ; 4-7 jet long de mitrailleuse vers +X, origine à x=0.08 de la case ; 8-11 canon à frein de bouche, origine à x=0.40 ; 12-15 éclair d'explosion",
+   "star": [
+    0,
+    3
+   ],
+   "jet": [
+    4,
+    7
+   ],
+   "gun": [
+    8,
+    11
+   ],
+   "flash": [
+    12,
+    15
+   ],
+   "file": "muzzle.webp",
+   "width": 1024,
+   "height": 1024,
+   "frames": 16
+  },
+  "glow": {
+   "cols": 1,
+   "rows": 1,
+   "additive": true,
+   "tint": true,
+   "file": "glow.webp",
+   "width": 256,
+   "height": 256,
+   "frames": 1
+  },
+  "shock": {
+   "cols": 1,
+   "rows": 1,
+   "additive": true,
+   "tint": true,
+   "note": "anneau : front large et irrégulier : rayon = 0.85 de la demi-case",
+   "file": "shock.webp",
+   "width": 512,
+   "height": 512,
+   "frames": 1
+  },
+  "scorch": {
+   "cols": 2,
+   "rows": 2,
+   "additive": false,
+   "ground": true,
+   "variants": 4,
+   "file": "scorch.webp",
+   "width": 1024,
+   "height": 1024,
+   "frames": 4
+  },
+  "crater": {
+   "cols": 2,
+   "rows": 2,
+   "additive": false,
+   "ground": true,
+   "variants": 4,
+   "file": "crater.webp",
+   "width": 768,
+   "height": 768,
+   "frames": 4
+  }
+ }
+}
