@@ -1,1 +1,27 @@
-# dernier-rempart
+# Dernier Rempart
+
+Jeu de tower defense en 3D pour iPhone, dans Safari. 50 cartes, 10 théâtres, 15 tours, sans installation ni compte.
+
+> **Avertissement.** Œuvre de fiction qui montre des combats, du sang et des blessures graves. Le réglage « Sang et démembrement » du jeu les retire. Déconseillé aux enfants.
+
+## Jouer comme une app
+
+1. Ouvrir l'adresse du site dans Safari.
+2. Partager, puis « Sur l'écran d'accueil », en laissant « Ouvrir comme app web » activé.
+3. Lancer le jeu depuis son icône.
+
+Safari et l'app de l'écran d'accueil ont chacun leur progression. Pour la transférer : Réglages, « Obtenir mon code », puis coller ce code dans les Réglages de l'app et toucher « Restaurer ».
+
+Il faut une connexion : les fichiers sont chargés au fur et à mesure (environ 17 Mo au premier écran, 60 Mo pour l'ensemble).
+
+## Contenu
+
+| Dossier | Contenu |
+|---|---|
+| `index.html`, `js/`, `css/`, `vendor/` | le jeu, en modules JavaScript, sans compilation |
+| `assets/` | modèles, textures, sons, polices |
+| `LICENCES.txt` | auteurs et licences de chaque élément repris |
+
+## Droits
+
+Le jeu réunit des éléments sous licences différentes : tout est détaillé dans [`LICENCES.txt`](LICENCES.txt), à garder avec toute copie. Il n'y a donc pas de licence unique pour l'ensemble. Projet personnel, gratuit, sans lien avec les fabricants des matériels représentés.

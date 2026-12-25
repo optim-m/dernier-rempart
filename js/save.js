@@ -1,0 +1,256 @@
+// Progression : étoiles, recherche, réglages, partie en cours. Stockage local tolérant aux pannes.
+import { LEVELS, UNLOCKS } from './data/levels.js';
+import { TECH, ABILITIES } from './data/tech.js';
+import { TOWERS, TRAPS } from './data/towers.js';
+import { ENEMIES } from './data/enemies.js';
+const KEY = 'dernier-rempart.v1';
+/** cartes de la première version (30, six théâtres) replacées dans la campagne de 50 */
+const V1 = id => (id <= 5 ? id : id <= 10 ? id + 5 : id <= 15 ? id + 10 : id <= 20 ? id + 15 : id + 20);
+const DEF = () => ({
+  v: 2,
+  gen: 0,
+  t: 0,
+  tt: 0,
+  rt: 0,
+  stars: {},
+  best: {},
+  tech: {},
+  run: null,
+  seen: {},
+  tuto: 0,
+  from: 1, // carte où reprend la campagne après la migration depuis la première version
+  last: 1,
+  stat: { kills: 0, wins: 0, time: 0 },
+  set: { quality: 'auto', sound: true, music: true, auto: true, shake: true, gore: true, vivid: true, all: false, loud: false, speed: 1, vib: true }
+});
+const num = (v, a, b, d) => (typeof v === 'number' && isFinite(v) ? Math.max(a, Math.min(b, Math.floor(v))) : d);
+/** partie en cours : renvoie une copie saine, ou null si elle n'est pas exploitable */
+function cleanRun(r) {
+  const ok = v => typeof v === 'number' && isFinite(v);
+  if (!r || typeof r !== 'object' || r.v !== 1 || !LEVELS[r.level - 1] || !Array.isArray(r.towers)) return null;
+  if (!ok(r.wave) || r.wave < 0 || !ok(r.lives) || r.lives <= 0 || !ok(r.money)) return null;
+  const o = { ...r, wave: Math.floor(r.wave), money: Math.max(0, Math.floor(r.money)) };
+  for (const k of ['kills', 'leaks', 'earned', 'spent', 't']) o[k] = num(r[k], 0, 1e12, 0);
+  if (!ok(r.maxLives)) delete o.maxLives;
+  o.cd = {};
+  if (r.cd && typeof r.cd === 'object') for (const k in ABILITIES) if (ok(r.cd[k])) o.cd[k] = Math.max(0, r.cd[k]);
+  o.towers = r.towers
+    .filter(t => t && TOWERS[t.type] && ok(t.c) && ok(t.r) && t.l >= 1 && t.l <= 4 && (t.l < 4 || t.b === 'A' || t.b === 'B'))
+    .map(t => ({
+      ...t,
+      l: Math.floor(t.l),
+      i: num(t.i, 0, 1e9, 0),
+      xp: num(t.xp, 0, 1e12, 0),
+      rk: num(t.rk, 0, 9, 0),
+      k: num(t.k, 0, 1e9, 0),
+      d: num(t.d, 0, 1e12, 0),
+      y: ok(t.y) ? t.y : 0
+    }));
+  o.traps = (Array.isArray(r.traps) ? r.traps : []).filter(t => t && TRAPS[t.type] && ok(t.c) && ok(t.r));
+  o.pend = num(r.pend, 0, 1e9, 0);
+  o.en = (Array.isArray(r.en) ? r.en : []).filter(
+    e => e && ENEMIES[e.t] && [e.p, e.s, e.l, e.x, e.z, e.h, e.m, e.b].every(ok) && e.p >= 0 && e.p < LEVELS[r.level - 1].paths.length && e.h > 0
+  );
+  if (!r.stat || typeof r.stat !== 'object') delete o.stat;
+  return o;
+}
+export class Save {
+  constructor() {
+    this.d = DEF();
+    try {
+      const s = localStorage.getItem(KEY);
+      if (s) this.d = this.clean(JSON.parse(s));
+    } catch {
+      this.volatile = true;
+    }
+  }
+  /** reconstruit un état valide à partir de données potentiellement abîmées ou importées */
+  clean(o) {
+    const d = DEF();
+    if (!o || typeof o !== 'object') return d;
+    if (o.v === 1) {
+      // sauvegarde d'avant la campagne de 50 cartes : numéros déplacés, partie en cours abandonnée (les tracés ont changé)
+      const mv = m =>
+        Object.fromEntries(
+          Object.entries(m || {})
+            .filter(([k]) => +k >= 1 && +k <= 30)
+            .map(([k, v]) => [V1(+k), v])
+        );
+      const won = Object.keys(o.stars || {}).filter(k => +k >= 1 && +k <= 30 && Object.values(o.stars[k] || {}).some(n => n > 0));
+      o = { ...o, stars: mv(o.stars), best: mv(o.best), last: V1(num(o.last, 1, 30, 1)), run: null, from: won.length ? V1(Math.max(...won)) + 1 : 1 };
+    }
+    for (const l of LEVELS) {
+      const s = o.stars?.[l.id];
+      if (s && typeof s === 'object') {
+        const q = {};
+        for (const k of ['normal', 'veteran', 'elite']) {
+          const n = num(s[k], 0, 3, 0);
+          if (n) q[k] = n;
+        }
+        if (Object.keys(q).length) d.stars[l.id] = q;
+      }
+      const b = num(o.best?.[l.id], 0, 9999, 0);
+      if (b) d.best[l.id] = b;
+    }
+    let left = this.total(d);
+    for (const t of TECH) {
+      let n = num(o.tech?.[t.id], 0, t.max, 0),
+        r = 0;
+      while (r < n && t.cost[r] <= left) left -= t.cost[r++];
+      if (r) d.tech[t.id] = r;
+    }
+    if (o.seen && typeof o.seen === 'object') for (const k of Object.keys(o.seen).slice(0, 60)) d.seen[k] = 1;
+    d.gen = num(o.gen, 0, 1e9, 0);
+    d.t = num(o.t, 0, 1e15, 0);
+    d.tt = num(o.tt, 0, 1e15, 0);
+    d.tuto = num(o.tuto, 0, 9, 0);
+    d.from = num(o.from, 1, LEVELS.length, 1);
+    d.last = num(o.last, 1, LEVELS.length, 1);
+    for (const k of ['kills', 'wins', 'time']) d.stat[k] = num(o.stat?.[k], 0, 1e12, 0);
+    const s = o.set || {};
+    if (['auto', 'basse', 'moyenne', 'haute'].includes(s.quality)) d.set.quality = s.quality;
+    for (const k of ['sound', 'music', 'auto', 'shake', 'gore', 'vivid', 'all', 'loud', 'vib']) if (typeof s[k] === 'boolean') d.set[k] = s[k];
+    d.set.speed = num(s.speed, 1, 3, 1);
+    d.run = cleanRun(o.run);
+    d.rt = num(o.rt, 0, 1e15, 0);
+    return d;
+  }
+  write(silent) {
+    if (!silent) this.d.t = Date.now();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(this.d));
+      this.volatile = false;
+    } catch {
+      this.volatile = true;
+    }
+    if (!silent && this.onwrite) this.onwrite();
+  }
+  /** partie en cours, datée à part : un réglage changé ailleurs ne doit pas l'effacer */
+  setRun(r) {
+    this.d.run = r;
+    this.d.rt = Date.now();
+  }
+  /**
+   * Réunit la progression locale et une autre copie (sauvegarde en ligne) : étoiles et records au maximum,
+   * recherche et partie en cours chacune selon sa date, réglages de la copie la plus récente. Un effacement ou un import (gen) l'emporte.
+   * Renvoie vrai si l'état local a changé.
+   */
+  merge(other) {
+    const a = this.d,
+      set = a.set, // les réglages gardent le même objet : l'interface et le son y font référence
+      b = this.clean(other),
+      before = JSON.stringify(a);
+    if (b.gen > a.gen) this.d = b;
+    else if (b.gen === a.gen) {
+      const [n, o] = a.t >= b.t ? [a, b] : [b, a],
+        d = JSON.parse(JSON.stringify(n));
+      for (const id in o.stars) {
+        const s = d.stars[id] || (d.stars[id] = {});
+        for (const q in o.stars[id]) s[q] = Math.max(s[q] || 0, o.stars[id][q]);
+      }
+      for (const id in o.best) d.best[id] = Math.max(d.best[id] || 0, o.best[id]);
+      for (const k in o.seen) d.seen[k] = 1;
+      for (const k in o.stat) d.stat[k] = Math.max(d.stat[k], o.stat[k]);
+      if (o.tt > d.tt) {
+        d.tech = o.tech;
+        d.tt = o.tt;
+      }
+      if (o.rt > d.rt) {
+        d.run = o.run;
+        d.rt = o.rt;
+      }
+      d.tuto = Math.max(d.tuto, o.tuto);
+      d.from = Math.max(d.from, o.from);
+      this.d = this.clean(d);
+    }
+    this.d.set = Object.assign(set, this.d.set);
+    return JSON.stringify(this.d) !== before;
+  }
+  total(d = this.d) {
+    let n = 0;
+    for (const k in d.stars) for (const q in d.stars[k]) n += d.stars[k][q];
+    return n;
+  }
+  spent(d = this.d) {
+    let n = 0;
+    for (const t of TECH) for (let i = 0; i < (d.tech[t.id] || 0); i++) n += t.cost[i];
+    return n;
+  }
+  get free() {
+    return this.total() - this.spent();
+  }
+  starsOf(id, diff) {
+    return this.d.stars[id]?.[diff] || 0;
+  }
+  bestOf(id) {
+    const s = this.d.stars[id];
+    return s ? Math.max(0, ...Object.values(s)) : 0;
+  }
+  /** opérations de la campagne pas encore gagnées */
+  get left() {
+    return LEVELS.filter(l => !this.bestOf(l.id)).length;
+  }
+  open(id) {
+    return this.d.set.all || id <= this.front;
+  }
+  /** niveau le plus avancé de la campagne */
+  get front() {
+    let n = this.d.from;
+    while (n < LEVELS.length && this.bestOf(n) > 0) n++;
+    return n;
+  }
+  hasTower(t, level) {
+    return this.d.set.all || Math.max(this.front, level || 1) >= (UNLOCKS[t] || 1);
+  }
+  hasAbility(a, level) {
+    return this.d.set.all || Math.max(this.front, level || 1) >= ABILITIES[a].unlock;
+  }
+  win(id, diff, stars) {
+    const s = this.d.stars[id] || (this.d.stars[id] = {}),
+      old = s[diff] || 0;
+    if (stars > old) s[diff] = stars;
+    this.d.stat.wins++;
+    this.setRun(null);
+    this.write();
+    return Math.max(0, stars - old);
+  }
+  buy(t) {
+    const r = this.d.tech[t.id] || 0;
+    if (r >= t.max || t.cost[r] > this.free) return false;
+    this.d.tech[t.id] = r + 1;
+    this.d.tt = Date.now();
+    this.write();
+    return true;
+  }
+  refund() {
+    this.d.tech = {};
+    this.d.tt = Date.now();
+    this.write();
+  }
+  export() {
+    return btoa(unescape(encodeURIComponent(JSON.stringify({ ...this.d, run: null }))));
+  }
+  /** progression contenue dans un code, sans rien changer ; erreur si le code est abîmé */
+  read(s) {
+    const o = JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+    if (o?.v !== 1 && o?.v !== 2) throw new Error('format');
+    return this.clean(o);
+  }
+  import(s) {
+    const d = this.read(s),
+      { set, gen } = this.d;
+    this.d = d;
+    this.d.set = set;
+    this.d.rt = Date.now();
+    this.d.gen = gen + 1;
+    this.write();
+  }
+  reset() {
+    const { set, gen } = this.d;
+    this.d = DEF();
+    this.d.set = set;
+    this.d.rt = Date.now();
+    this.d.gen = gen + 1;
+    this.write();
+  }
+}
