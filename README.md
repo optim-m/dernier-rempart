@@ -12,15 +12,18 @@ Jeu de tower defense en 3D pour iPhone, dans Safari. 50 cartes, 10 théâtres, 1
 
 Safari et l'app de l'écran d'accueil ont chacun leur progression. Pour la transférer : Réglages, « Obtenir mon code », puis coller ce code dans les Réglages de l'app et toucher « Restaurer ».
 
-Il faut une connexion : les fichiers sont chargés au fur et à mesure (environ 17 Mo au premier écran, 60 Mo pour l'ensemble).
+Il faut une connexion : les fichiers sont chargés au fur et à mesure (environ 18 Mo au premier écran, son compris, et 68 Mo pour l'ensemble).
 
 ## Contenu
 
 | Dossier | Contenu |
 |---|---|
-| `index.html`, `js/`, `css/`, `vendor/` | le jeu, en modules JavaScript, sans compilation |
-| `assets/` | modèles, textures, sons, polices |
+| `index.html`, `manifest.json` | la page et sa fiche d'application |
+| `jeu-…/js`, `css`, `vendor` | le jeu, en modules JavaScript, sans compilation |
+| `jeu-…/assets` | modèles, textures, sons, polices |
 | `LICENCES.txt` | auteurs et licences de chaque élément repris |
+
+Le nom du dossier `jeu-…` change à chaque version : un navigateur ne mélange jamais les fichiers de deux versions.
 
 ## Droits
 

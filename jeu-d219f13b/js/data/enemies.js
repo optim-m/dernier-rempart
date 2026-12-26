@@ -1,0 +1,332 @@
+// Ennemis. hp de base (vague 1, niveau 1), speed en cases/s, cls = classe de blindage, armor = réduction fixe par coup, leak = points de QG perdus
+// (fraction pour un fantassin : world.lives est décimal), w = poids dans le budget de vague, gold = prime (la fraction est tirée au sort)
+import { vehScale } from './scale.js';
+export const MULT = {
+  // multiplicateur [type de dégâts][classe]
+  bullet: { inf: 1.0, light: 0.65, heavy: 0.3, air: 0.9 },
+  ap: { inf: 0.9, light: 1.15, heavy: 1.35, air: 1.0 },
+  he: { inf: 1.25, light: 1.15, heavy: 0.9, air: 1.0 },
+  fire: { inf: 1.5, light: 0.9, heavy: 0.5, air: 0.5 },
+  energy: { inf: 0.9, light: 1.0, heavy: 1.05, air: 1.3 }
+};
+export const ENEMIES = {
+  soldat: {
+    name: 'Fusilier',
+    cls: 'inf',
+    hp: 23,
+    speed: 0.62,
+    gold: 2.2,
+    leak: 0.4,
+    r: 0.12,
+    w: 0.38,
+    soldier: true,
+    desc: 'Infanterie de ligne. Avance par groupes de combat, dangereuse par le nombre.'
+  },
+  eclaireur: {
+    name: 'Éclaireur',
+    cls: 'inf',
+    hp: 16,
+    speed: 1.12,
+    gold: 2.2,
+    leak: 0.4,
+    r: 0.12,
+    w: 0.38,
+    soldier: true,
+    desc: 'Court très vite et déborde les défenses lentes.'
+  },
+  blinde: {
+    name: 'Juggernaut',
+    cls: 'inf',
+    hp: 270,
+    speed: 0.4,
+    armor: 3,
+    shield: 200,
+    gold: 21,
+    leak: 1.5,
+    r: 0.15,
+    w: 3.8,
+    soldier: true,
+    desc: 'Marche en tête, bouclier balistique levé : il arrête la moitié des balles tant qu’il tient.'
+  },
+  medic: {
+    name: 'Infirmier',
+    cls: 'inf',
+    hp: 60,
+    speed: 0.6,
+    gold: 10,
+    leak: 0.6,
+    heal: { cls: 'inf', pct: 0.045, r: 1.3 },
+    r: 0.12,
+    w: 1.6,
+    soldier: true,
+    desc: 'Suit un groupe de combat et soigne les hommes autour de lui.'
+  },
+  commando: {
+    name: 'Commando',
+    cls: 'inf',
+    hp: 105,
+    speed: 0.78,
+    gold: 14,
+    leak: 1.2,
+    stealth: true,
+    r: 0.12,
+    w: 2.2,
+    soldier: true,
+    desc: 'Furtif : invisible sauf de près, ou sous couverture radar.'
+  },
+  jeep: {
+    name: 'Technical',
+    cls: 'light',
+    hp: 190,
+    speed: 1.0,
+    armor: 2,
+    gold: 16,
+    leak: 2,
+    r: 0.32,
+    w: 3,
+    desc: 'Pick-up armé, rapide et peu blindé.'
+  },
+  truck: {
+    name: 'Camion de troupes',
+    cls: 'light',
+    hp: 260,
+    speed: 0.85,
+    gold: 14,
+    leak: 4,
+    r: 0.42,
+    w: 6,
+    drops: { type: 'soldat', n: 10 },
+    desc: 'Bâché, sans blindage : dix fusiliers en descendent s’il est détruit. Un obus en tue une bonne partie à bord.'
+  },
+  apc: {
+    name: 'Transport blindé',
+    cls: 'light',
+    hp: 520,
+    speed: 0.62,
+    armor: 5,
+    gold: 30,
+    leak: 3,
+    r: 0.45,
+    w: 6.5,
+    drops: { type: 'soldat', n: 8 },
+    desc: 'Libère huit fusiliers quand il est détruit.'
+  },
+  tank: {
+    name: 'Char de combat',
+    cls: 'heavy',
+    hp: 1130,
+    speed: 0.48,
+    armor: 9,
+    gold: 57,
+    leak: 5,
+    r: 0.48,
+    w: 13,
+    desc: 'Blindage lourd : les balles ricochent.'
+  },
+  heavy: {
+    name: 'Char lourd',
+    cls: 'heavy',
+    hp: 2250,
+    speed: 0.38,
+    armor: 14,
+    gold: 106,
+    leak: 7,
+    r: 0.55,
+    w: 25,
+    aps: { n: 3, cd: 9 },
+    desc: 'Arrête trois obus de canon ou missiles guidés, mais pas l’artillerie.'
+  },
+  repair: {
+    name: 'Dépanneur',
+    cls: 'light',
+    hp: 520,
+    speed: 0.55,
+    armor: 4,
+    gold: 40,
+    leak: 3,
+    heal: { cls: 'veh', pct: 0.03, r: 1.6 },
+    r: 0.42,
+    w: 7,
+    desc: 'Répare les véhicules proches. À éliminer en priorité.'
+  },
+  jammer: {
+    name: 'Brouilleur',
+    cls: 'light',
+    hp: 620,
+    speed: 0.55,
+    armor: 4,
+    gold: 45,
+    leak: 3,
+    jam: { r: 1.9, rate: 0.35 },
+    r: 0.45,
+    w: 8,
+    desc: 'Guerre électronique : réduit la cadence des tours voisines.'
+  },
+  drone: {
+    name: 'Drone FPV',
+    cls: 'air',
+    fly: true,
+    hp: 62,
+    speed: 1.25,
+    gold: 9,
+    leak: 1,
+    r: 0.2,
+    w: 2.1,
+    alt: 1.1,
+    desc: 'Essaims rapides qui ignorent la route.'
+  },
+  uav: {
+    name: 'Drone MALE',
+    cls: 'air',
+    fly: true,
+    hp: 330,
+    speed: 0.95,
+    armor: 2,
+    gold: 26,
+    leak: 3,
+    r: 0.45,
+    w: 5,
+    alt: 2.5,
+    desc: 'Voilure fixe, rapide et résistant.'
+  },
+  heli: {
+    name: 'Hélicoptère',
+    cls: 'air',
+    fly: true,
+    hp: 900,
+    speed: 0.6,
+    armor: 7,
+    gold: 55,
+    leak: 5,
+    r: 0.55,
+    w: 12,
+    alt: 2.1,
+    desc: 'Blindé et volant : il faut de la vraie défense aérienne.'
+  },
+  boss_tank: {
+    name: 'Mammouth',
+    cls: 'heavy',
+    boss: true,
+    hp: 9000,
+    speed: 0.27,
+    armor: 16,
+    gold: 400,
+    leak: 20,
+    r: 0.75,
+    w: 90,
+    disable: { cd: 7, r: 3.4, t: 3.5, n: 1 },
+    desc: 'Char super-lourd. Ses canons neutralisent tes tours.'
+  },
+  boss_heli: {
+    name: 'Vautour',
+    cls: 'air',
+    boss: true,
+    fly: true,
+    hp: 7500,
+    speed: 0.33,
+    armor: 10,
+    gold: 400,
+    leak: 20,
+    r: 0.8,
+    w: 90,
+    alt: 2.3,
+    spawns: { type: 'drone', n: 3, cd: 8 },
+    desc: 'Hélicoptère d’assaut géant qui largue des drones.'
+  },
+  boss_launcher: {
+    name: 'Titan',
+    cls: 'heavy',
+    boss: true,
+    hp: 10000,
+    speed: 0.26,
+    armor: 12,
+    gold: 420,
+    leak: 20,
+    r: 0.75,
+    w: 95,
+    disable: { cd: 11, r: 5, t: 5, n: 3, missile: true },
+    desc: 'Lanceur stratégique : ses missiles IEM éteignent un groupe de tours.'
+  },
+  boss_train: {
+    name: 'Léviathan',
+    cls: 'heavy',
+    boss: true,
+    hp: 15000,
+    speed: 0.22,
+    armor: 18,
+    gold: 500,
+    leak: 20,
+    r: 0.85,
+    w: 130,
+    spawns: { type: 'soldat', n: 10, cd: 7 },
+    disable: { cd: 9, r: 3.2, t: 3, n: 1 },
+    desc: 'Forteresse mobile qui déverse des troupes.'
+  },
+  boss_wing: {
+    name: 'Spectre',
+    cls: 'air',
+    boss: true,
+    fly: true,
+    hp: 9500,
+    speed: 0.36,
+    armor: 9,
+    gold: 450,
+    leak: 20,
+    r: 0.8,
+    w: 110,
+    alt: 2.9,
+    phase: { on: 3.5, off: 6 },
+    desc: 'Aile furtive : disparaît par intermittence, sauf sous couverture radar.'
+  }
+};
+export const isVeh = e => e.cls !== 'inf';
+/** encombrement au sol des véhicules, en mètres (mesuré sur les modèles) : arrière, avant (tube compris), demi-largeur */
+const DIM = {
+  jeep: [2.7, 2.7, 1.1],
+  truck: [3.9, 3.9, 1.28],
+  apc: [3.9, 3.8, 1.5],
+  tank: [3.8, 5.3, 1.94],
+  heavy: [4.25, 6.6, 2.03],
+  repair: [3.35, 3.75, 1.67],
+  jammer: [3.75, 4.15, 1.7],
+  boss_tank: [5.95, 6.75, 2.66],
+  boss_launcher: [7.3, 7.65, 2.45],
+  boss_train: [6.55, 7.5, 2.65]
+};
+// en cases, à la taille affichée : rear et front de part et d'autre du centre, hw = demi-largeur, len = longueur
+for (const k in DIM) {
+  const [a, b, h] = DIM[k].map(m => m * 0.25 * vehScale(k));
+  Object.assign(ENEMIES[k], { rear: a, front: b, hw: h, len: a + b });
+}
+// même forme pour toutes les fiches (mêmes champs, dans le même ordre) : la simulation les lit des dizaines de milliers de fois par seconde,
+// et un moteur JavaScript lit bien plus vite des objets de forme identique
+const FORM = {
+  name: '',
+  cls: '',
+  hp: 0,
+  speed: 0,
+  armor: 0,
+  gold: 0,
+  leak: 0,
+  r: 0,
+  w: 0,
+  fly: undefined,
+  alt: undefined,
+  soldier: undefined,
+  boss: undefined,
+  shield: undefined,
+  stealth: undefined,
+  heal: undefined,
+  jam: undefined,
+  aps: undefined,
+  drops: undefined,
+  spawns: undefined,
+  disable: undefined,
+  phase: undefined,
+  desc: '',
+  rear: undefined,
+  front: undefined,
+  hw: undefined,
+  len: undefined
+};
+for (const k in ENEMIES) ENEMIES[k] = { ...FORM, ...ENEMIES[k] };

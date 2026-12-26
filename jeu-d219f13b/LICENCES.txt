@@ -1,0 +1,190 @@
+# Composants tiers
+
+Projet personnel et gratuit, sans lien avec les fabricants des matériels représentés ; les noms cités appartiennent à leurs titulaires. Le code du jeu, les modèles 3D et les effets sont originaux, sauf les éléments ci-dessous. Ce dépôt n'a pas de licence unique : chaque élément tiers garde la sienne, et toute copie doit conserver ce fichier. Les sons et les musiques ont leur propre table, plus bas.
+
+| Élément | Usage | Auteurs | Licence |
+|---|---|---|---|
+| [three.js r187](https://github.com/mrdoob/three.js) | moteur 3D (`vendor/`) | three.js authors | MIT |
+| [meshoptimizer 1.1](https://github.com/zeux/meshoptimizer) | décodeur des modèles (`vendor/three-addons.min.js`) | Arseny Kapoulkine | MIT |
+| [meshoptimizer 1.3](https://github.com/zeux/meshoptimizer) | allègement des modèles vus de loin (`vendor/meshopt_simplifier.js`) | Arseny Kapoulkine | MIT |
+| [earcut 3.0.2](https://github.com/mapbox/earcut) | inclus dans three.js | Mapbox | ISC |
+| [LTC](https://github.com/selfshadow/ltc_code) | calculs d'éclairage inclus dans three.js | Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt | type BSD |
+| [@zaisma/materials-realistic 5.0.1](https://zaisma.com), d'après des scans CC0 de [Poly Haven](https://polyhaven.com) et [ambientCG](https://ambientcg.com) | sols (`assets/ground/`, sauf `sandrock`), une partie des textures des modèles (`assets/models/`) et les vignettes qui les montrent (`assets/ui/`), modifiés | Zaisma LLC | [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0) |
+| [ez-tree 1.1](https://github.com/dgreenheck/ez-tree) | images de feuilles et d'écorces, modifiées | Daniel Greenheck | MIT |
+| Écorces reprises par ez-tree : [Bark Brown 02](https://polyhaven.com/a/bark_brown_02), [Bark Willow 02](https://polyhaven.com/a/bark_willow_02), [Wood 0027](https://www.texturecan.com/details/221/), [Wood 0063](https://www.texturecan.com/details/588/) | troncs | Rob Tuytel et Charlotte Baglioni (Poly Haven), TextureCan | CC0 1.0 |
+| Poly Haven : [Abandoned Tank Farm 02](https://polyhaven.com/a/abandoned_tank_farm_02), [Winter Lake 01](https://polyhaven.com/a/winter_lake_01), [Autumn Hockey](https://polyhaven.com/a/autumn_hockey), [Moonless Golf](https://polyhaven.com/a/moonless_golf), [The Sky Is On Fire](https://polyhaven.com/a/the_sky_is_on_fire) | éclairages (`assets/env/`) | Sergej Majboroda, Greg Zaal, Rico Cilliers | CC0 1.0 |
+| Poly Haven : [Sandstone Cracks](https://polyhaven.com/a/sandstone_cracks), [Mossy Rock](https://polyhaven.com/a/mossy_rock), [Rock 05](https://polyhaven.com/a/rock_05), [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) | sol de grès (`sandrock`), rochers, souche et rondin | Rob Tuytel | CC0 1.0 |
+| [aframe-enviropacks 0.10](https://gitlab.com/zach-geek/aframe-enviropacks) | paquet d'où viennent ces éclairages et ces photos Poly Haven, et la forme d'un rocher (`rock1`) | Zach Capalbo, CC0 Textures | contenus CC0, paquet MIT |
+| [Barlow et Barlow Condensed](https://github.com/jpt/barlow) | polices (`assets/fonts/`) | The Barlow Project Authors | SIL OFL 1.1 |
+
+Required Notice: Copyright (c) 2026 Zaisma LLC (https://zaisma.com)
+
+Les images tirées de @zaisma/materials-realistic restent sous PolyForm Shield 1.0.0 : https://polyformproject.org/licenses/shield/1.0.0
+Cette licence permet l'usage, la modification et la redistribution, sauf pour fournir un produit concurrent de ces matières ou d'un produit que Zaisma fournit avec elles. Zaisma précise que tout jeu, gratuit ou vendu, peut les utiliser, sur son propre serveur ou ailleurs (https://github.com/zaisma/zaisma-sdk/blob/7eb96ef7bbc19b1aa486d815a37f6c8d48e255a3/docs/PIECES.md). Ne pas extraire ces images pour en faire une bibliothèque de textures.
+
+## Textes de licence
+
+### MIT : three.js, meshoptimizer, ez-tree
+
+Copyright © 2010-2026 three.js authors
+Copyright (c) 2016-2026 Arseny Kapoulkine
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+### ISC : earcut
+
+Copyright (c) 2024, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+### LTC : éclairage inclus dans three.js
+
+Copyright (c) 2017, Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+* If you use (or adapt) the source code in your own work, please include a reference to the paper:
+
+  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines.
+  Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+  ACM Transactions on Graphics (Proceedings of ACM SIGGRAPH 2016) 35(4), 2016.
+  Project page: https://eheitzresearch.wordpress.com/415-2/
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+### SIL OFL 1.1 : Barlow, Barlow Condensed
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+<!-- sons : section fabriquée par tools/fx/snd_table.py -->
+## Sons et musiques (`assets/snd/`)
+
+Tous ces sons ont été modifiés : extraits, changés de hauteur, égalisés, mélangés entre eux et avec de la synthèse, puis compressés en mp3. Les auteurs cités n’ont ni approuvé ni parrainé ce jeu. Sons fournis en l’état, sans aucune garantie.
+
+### Licence des sons du jeu
+
+- **[CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)** : a10_brrt, a10_fly, ac130_105, ac130_25, ac130_40, ac130_loop, birds_loop, body_fall, build, cannon, cannon_big, city_loop, debris, defeat, emp, enemy_cannon, engine_loop, explosion1, explosion2, explosion_big, explosion_far, fire_loop, flame_loop, gatling, gore, howitzer, impact_dirt, impact_flesh, impact_metal, javelin, jet_flyby, jungle_loop, mg, mine, minigun_down, missile, mortar_out, music_battle, music_menu, night_loop, railgun, rain_loop, rocket, scream1, scream2, scream3, sea_loop, sell, shell_drop, shell_whistle, sniper, tracks_loop, upgrade, victory, wind_loop.
+- **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)** : agony, charge, clamor_loop, horde_loop, march_dirt_loop, march_road_loop, moan, yell.
+- **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)** : boom_crack, boom_echo, boom_fall, boom_giant, boom_sub, click, coin, drone_dive, drone_loop, enemy_mg, enemy_rifle, error, far_burst, fight_loop, heli_loop, laser_loop, march_gravel_loop, march_sand_loop, march_snow_loop, minigun_loop, radio_beep, ricochet, siren.
+
+Un son existe parfois en plusieurs prises (`mg`, `mg_v2`…), sous la même licence. Voix de la v3 : cris réels dont la taille, la durée et les voyelles ont été changées, puis mêlés. Les extraits sous CC-BY-SA 3.0 sont adaptés sous CC-BY-SA 4.0, comme le permet l’article 4(b) de la version 3.0. Le fichier `sfx.bin.txt` réunit bout à bout ces sons distincts, repérés par `snd.json` : chacun garde sa licence.
+
+### Sources sous CC-BY-SA 3.0
+
+Licence : http://creativecommons.org/licenses/by-sa/3.0/
+
+- **0 A.D.** : Wildfire Games, http://www.wildfiregames.com/. Fichiers : Musket_1, Musket_3, You_are_Victorious!, arrow_dirt_03, arrow_dirt_08, arrow_dirt_12, arrow_metal_04, building_collapse_large_01, building_collapse_large_02, day_temperate_11, day_tropical_10, explode_debris_20, fleshimp_10, fleshimp_11, fleshimp_12, fleshstab_01, fleshstab_02, fleshstab_03, male_death_05, male_death_08, male_death_11, male_death_12, male_death_19, male_death_25, male_death_33, male_death_40, male_death_45, male_death_55, male_death_60, rain_11, rain_12, shield_metal_03, shield_metal_04, shield_metal_07, siegeprojectilehit_01, siegeprojectilehit_02, siegeprojectilehit_03, siegeprojectilehit_04, sling_metal_01, sling_metal_02, sling_metal_03, sling_metal_04, sling_metal_05, sling_metal_09, thunder_11, wave_21, waverocky_21, windstorm_11. Dans : a10_brrt, ac130_105, ac130_40, birds_loop, cannon, cannon_big, defeat, enemy_cannon, explosion1, explosion2, explosion_big, explosion_far, gore, howitzer, impact_dirt, impact_metal, jungle_loop, mine, minigun_down, railgun, rain_loop, scream1, scream2, scream3, sea_loop, victory, wind_loop.
+- **Lugaru** : © 2003, 2010 Wolfire Games, http://www.wolfire.com. Fichiers : Broken, Clank1, Clank2, Clank3, Clank4, FleshStab, HeavyImpact, Land, Land1, MetalHit, Splatter, StaffBody, StaffHead, Thud. Dans : body_fall, build, gore, impact_flesh, tracks_loop.
+- **MegaGlest**, forêt sombre : © 2001-2008 The Glest Team, http://glest.org ; © 2008-2017 The MegaGlest Team, http://megaglest.org. Fichiers : day. Dans : jungle_loop.
+- **Red Eclipse**, ambiance « wastewind » : Quinton « quin » Reeves et Alex « blackshoe » Anguix, https://github.com/redeclipse/base. Fichiers : wastewind. Dans : city_loop, wind_loop.
+- **Red Eclipse**, bruitages : © 2009-2017 Red Eclipse Team, https://github.com/redeclipse/base (CC-BY-SA 3.0 ou ultérieure). Fichiers : debris, debris2, debris3, explode, explode2, explode3, extinguish, extinguish2, extinguish3, primary, primary2, primary3, shell, shell2, shell3, shell4, shell5, shell6, splosh, splosh2, splosh3, transit. Dans : ac130_105, cannon_big, debris, explosion1, explosion2, explosion_big, flame_loop, gore, howitzer, impact_flesh, javelin, missile, mortar_out, rocket, shell_drop, shell_whistle.
+- **UFO: Alien Invasion**, https://sourceforge.net/projects/ufoai/ : bruitages de Christian « Crystan » Hoffmann. Fichiers : bullet-bodyimpact, bullet-hmg-20x, bullet-hmg-5x, bullet-impact, bullet-sniper, combat-explosion, diesel-idle, diesel-move, dirt2, electro, electro-taser, explosion, explosion-grenade, explosion-rocket, flamer-big, grass2, gravel1, gravel2, grenade-launcher, humanflyby, knife-bodyimpact, nail-bodyimpact, reload-grenade, reload-rifle, reload-rocket, reload-sniper, rocket-human, smallfire, ugv-cannon-fire. Dans : a10_brrt, a10_fly, ac130_105, ac130_25, ac130_40, ac130_loop, body_fall, build, cannon, cannon_big, emp, enemy_cannon, engine_loop, explosion1, explosion2, explosion_big, explosion_far, fire_loop, flame_loop, gatling, gore, howitzer, impact_dirt, impact_flesh, impact_metal, javelin, jet_flyby, mg, mine, missile, mortar_out, railgun, rocket, sell, sniper, tracks_loop, upgrade.
+- **UFO: Alien Invasion**, https://sourceforge.net/projects/ufoai/ : bruitages de Gren. Fichiers : breakmetal01, breakmetal02, breakmetal03, fire03, maledeath05. Dans : debris, fire_loop, scream1.
+- **UFO: Alien Invasion**, https://sourceforge.net/projects/ufoai/ : musique de Christian « Crystan » Hoffmann. Fichiers : Crystan-LooseGame. Dans : defeat.
+- **UFO: Alien Invasion**, https://sourceforge.net/projects/ufoai/ : musiques de « Marine » Baklund. Fichiers : Marine02, MarineUrbanWarfare. Dans : music_battle, music_menu.
+- **« rbh city night crickets.wav »**, Richard « RHumphries » Humphries, https://freesound.org/s/1056/, repris de Red Eclipse (« Special permission for relicensing under CC-BY-SA-3.0 have been granted by the author »). Fichiers : nightcrickets. Dans : night_loop.
+- **« Wind.flac »**, Batuhan Bozkurt, https://freesound.org/s/17735/, repris de Red Eclipse (« Special permission for relicensing under CC-BY-SA-3.0 have been granted by the author »). Fichiers : wind. Dans : wind_loop.
+
+### Sources sous CC-BY 4.0
+
+Licence : https://creativecommons.org/licenses/by/4.0/
+
+- **« footstep-concrete.wav »**, swuing, https://freesound.org/s/38873/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3, 4, 5, 6, 7, 8. Dans : horde_loop, march_road_loop.
+- **« helmutscream_short.wav »**, creativeheroes, https://freesound.org/s/84353/, repris de C-Dogs SDL. Fichiers : 0. Dans : agony, charge, clamor_loop, moan, scream2, yell.
+- **« Male_Thijs_loud_scream »**, Than van Nispen (thanvannispen), https://freesound.org/s/9432/, repris de C-Dogs SDL. Fichiers : 1, 2. Dans : agony, charge, clamor_loop, scream1, scream3, yell.
+
+### Sources sous CC-BY 3.0
+
+Licence : https://creativecommons.org/licenses/by/3.0/
+
+- **« 20070504.Dehesa.ambiance.mp3 »**, Dob « dobroide » Roide, https://freesound.org/s/34580/, repris de Red Eclipse. Fichiers : forest3. Dans : birds_loop.
+- **« bee-eater.group.cycadas.mp3 »**, Dob « dobroide » Roide, https://freesound.org/s/7292/, repris de Red Eclipse. Fichiers : cycadas. Dans : jungle_loop.
+- **« Bullet_Impact_3 »**, toxicwafflezz, https://freesound.org/s/150839/, repris de C-Dogs SDL. Fichiers : 2. Dans : impact_flesh.
+- **« distant cars.wav » et « near cars.wav »**, fresco, https://freesound.org/s/34522/ et https://freesound.org/s/34523/, et **« sirene_06080401.wav »**, WIM, https://freesound.org/s/26173/, montés par Red Eclipse. Fichiers : distant_cars. Dans : city_loop.
+- **« footstep-grass.wav »**, swuing, https://freesound.org/s/38874/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3. Dans : march_dirt_loop.
+- **« Nightime »**, Mike Koenig, https://soundbible.com/951-Nightime.html, repris de MegaGlest. Fichiers : nightime. Dans : night_loop.
+
+### Sources du domaine public (CC0 1.0), auteurs cités par courtoisie
+
+Licence : https://creativecommons.org/publicdomain/zero/1.0/
+
+- **Augmentality (Brandon Morris)**, mis en ligne par HaelDB (OpenGameArt) : Spell sounds, proposé en OGA-BY 3.0 ou CC0, utilisé sous CC0. Fichiers : electric-1. Dans : emp, laser_loop, railgun.
+- **bart** (OpenGameArt) : 68 Workshop Sounds, Metal clang sounds, Steam release sounds. Fichiers : clang-2, drill-1, drill-3, hiss-1. Dans : boom_fall, drone_dive, drone_loop, gatling, impact_metal, javelin, minigun_down, minigun_loop, upgrade.
+- **EZduzziteh** (OpenGameArt) : Squish Sounds Effects, Frog Croaks. Fichiers : frog-1, frog-3, squish-3, squish-4, squish-5. Dans : gore, impact_flesh, jungle_loop.
+- **Kenney**, Impact Sounds, https://kenney.nl. Fichiers : impact-footstep_carpet_000, impact-footstep_carpet_001, impact-footstep_carpet_003, impact-footstep_concrete_001, impact-footstep_concrete_002, impact-footstep_concrete_004, impact-footstep_snow_000, impact-footstep_snow_001, impact-footstep_snow_002, impact-footstep_snow_003, impact-footstep_snow_004, impact-impactPlate_heavy_001, impact-impactPlate_heavy_003. Dans : boom_fall, build, horde_loop, march_dirt_loop, march_road_loop, march_sand_loop, march_snow_loop.
+- **Kenney**, RPG Audio, https://kenney.nl. Fichiers : cash-1, cloth1, cloth3, clothBelt, clothBelt2, dropLeather, handleSmallLeather, metalClick, metalLatch. Dans : boom_fall, march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, sell.
+- **Kenney**, Sci-fi Sounds, https://kenney.nl. Fichiers : sci-fi-explosionCrunch_000, sci-fi-explosionCrunch_001, sci-fi-explosionCrunch_002. Dans : boom_echo, boom_giant, boom_sub, fight_loop.
+- **PagDev** (OpenGameArt) : Fireplace Sound loop. Fichiers : campfire-1. Dans : fire_loop.
+- **rakurka**, https://freesound.org/s/187533/, repris de C-Dogs SDL. Fichiers : 0, 2, 4, 7. Dans : ricochet.
+- **Rango Mango** (OpenGameArt) : Solo Seagull Sound Effects. Fichiers : seagull-1, seagull-2, seagull-4. Dans : sea_loop.
+- **rubberduck** (OpenGameArt) : 80 CC0 RPG SFX. Fichiers : chain-2, chain-3, chain-4, squish-2. Dans : body_fall, gore, sell, tracks_loop.
+- **rubberduck**, « 100 CC0 SFX #2 », https://opengameart.org/content/100-cc0-sfx-2. Fichiers : thunder-1. Dans : boom_echo, boom_giant.
+- **rubberduck**, « 100 CC0 SFX », https://opengameart.org/content/100-cc0-sfx. Fichiers : ground_slam-3, ground_slam-4. Dans : boom_fall.
+- **rubberduck**, « 80 CC0 creature SFX #2 », https://opengameart.org/content/80-cc0-creture-sfx-2. Fichiers : breath-2. Dans : march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, moan.
+- **rubberduck**, « 80 CC0 creature SFX », https://opengameart.org/content/80-cc0-creature-sfx. Fichiers : breath-1. Dans : march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, moan.
+- **SFX Kit**, Wyzowl, https://github.com/wyzowl/sfx-kit. Fichiers : cinematic-slam-massive, cinematic-thunder-big, cinematic-thunder-massive, click-latch-soft, money-coin-drop. Dans : boom_echo, boom_giant, boom_sub, click, coin, error, fight_loop, sell.
+- **shastrocks**, https://freesound.org/s/182119/, repris de C-Dogs SDL. Fichiers : flamer. Dans : flame_loop.
+- **StarNinjas**, « Crowd Shouting/Speaking Ambience », https://opengameart.org/content/crowd-shoutingspeaking-ambience. Fichiers : crowd-1. Dans : charge, clamor_loop.
+- **The Free Firearm Sound Library**, Ben Jaszczak, https://opengameart.org/content/the-free-firearm-sound-library (copie : https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) : tirs réels d’AK-47, AR-15, SKS, Mosin-Nagant, Tikka T3, Springfield 1917, Arisaka, Marlin 336 et fusils de calibre 12. Fichiers : B_16P, B_24P, C_28P, C_31P, D_32P, E_25P, I_17P, K_22P, M_21P, M_26P, N_30P, O_21P, U_14P, U_19P, W_29P. Dans : a10_brrt, ac130_105, ac130_25, ac130_40, boom_crack, boom_echo, boom_giant, boom_sub, cannon, cannon_big, emp, enemy_cannon, enemy_mg, enemy_rifle, explosion1, explosion2, explosion_big, explosion_far, far_burst, fight_loop, gatling, howitzer, impact_metal, javelin, mg, mine, minigun_loop, missile, mortar_out, railgun, ricochet, rocket, sniper.
+- **TinyWorlds** (OpenGameArt) : cut & peel a pumpkin, boiling water loops. Fichiers : chop_food-2, cooking-1. Dans : gore, laser_loop.
+- **TokyoGeisha** (OpenGameArt) : 58 Random Sound Effects. Fichiers : chain-1. Dans : tracks_loop.
+- **WuxiaScrub** (OpenGameArt) : Helicopter SFX. Fichiers : helicopter-1. Dans : heli_loop.
+- **« Gravel Footsteps »**, Ali_6868, https://freesound.org/people/Ali_6868/packs/21608/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Dans : boom_fall, horde_loop, march_dirt_loop, march_gravel_loop, march_sand_loop.
+- **« human male scream multi »**, JohnsonBrandEditing, https://freesound.org/s/173944/, repris de C-Dogs SDL. Fichiers : 3, 4, 5, 6, 7. Dans : agony, charge, clamor_loop, moan, scream1, scream2, scream3, yell.
+
+<!-- /sons -->
