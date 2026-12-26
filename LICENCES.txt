@@ -6,6 +6,7 @@ Projet personnel et gratuit, sans lien avec les fabricants des matériels repré
 |---|---|---|---|
 | [three.js r187](https://github.com/mrdoob/three.js) | moteur 3D (`vendor/`) | three.js authors | MIT |
 | [meshoptimizer 1.1](https://github.com/zeux/meshoptimizer) | décodeur des modèles (`vendor/three-addons.min.js`) | Arseny Kapoulkine | MIT |
+| [meshoptimizer 1.3](https://github.com/zeux/meshoptimizer) | allègement des modèles vus de loin (`vendor/meshopt_simplifier.js`) | Arseny Kapoulkine | MIT |
 | [earcut 3.0.2](https://github.com/mapbox/earcut) | inclus dans three.js | Mapbox | ISC |
 | [LTC](https://github.com/selfshadow/ltc_code) | calculs d'éclairage inclus dans three.js | Eric Heitz, Jonathan Dupuy, Stephen Hill, David Neubelt | type BSD |
 | [@zaisma/materials-realistic 5.0.1](https://zaisma.com), d'après des scans CC0 de [Poly Haven](https://polyhaven.com) et [ambientCG](https://ambientcg.com) | sols (`assets/ground/`, sauf `sandrock`), une partie des textures des modèles (`assets/models/`) et les vignettes qui les montrent (`assets/ui/`), modifiés | Zaisma LLC | [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0) |
@@ -118,9 +119,10 @@ Tous ces sons ont été modifiés : extraits, changés de hauteur, égalisés, m
 ### Licence des sons du jeu
 
 - **[CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)** : a10_brrt, a10_fly, ac130_105, ac130_25, ac130_40, ac130_loop, birds_loop, body_fall, build, cannon, cannon_big, city_loop, debris, defeat, emp, enemy_cannon, engine_loop, explosion1, explosion2, explosion_big, explosion_far, fire_loop, flame_loop, gatling, gore, howitzer, impact_dirt, impact_flesh, impact_metal, javelin, jet_flyby, jungle_loop, mg, mine, minigun_down, missile, mortar_out, music_battle, music_menu, night_loop, railgun, rain_loop, rocket, scream1, scream2, scream3, sea_loop, sell, shell_drop, shell_whistle, sniper, tracks_loop, upgrade, victory, wind_loop.
-- **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)** : click, coin, drone_dive, drone_loop, enemy_mg, enemy_rifle, error, heli_loop, laser_loop, minigun_loop, radio_beep, ricochet, siren.
+- **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)** : agony, charge, clamor_loop, horde_loop, march_dirt_loop, march_road_loop, moan, yell.
+- **[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)** : boom_crack, boom_echo, boom_fall, boom_giant, boom_sub, click, coin, drone_dive, drone_loop, enemy_mg, enemy_rifle, error, far_burst, fight_loop, heli_loop, laser_loop, march_gravel_loop, march_sand_loop, march_snow_loop, minigun_loop, radio_beep, ricochet, siren.
 
-Un son existe parfois en plusieurs prises (`mg`, `mg_v2`…), sous la même licence. Les extraits sous CC-BY-SA 3.0 sont adaptés sous CC-BY-SA 4.0, comme le permet l’article 4(b) de la version 3.0. Le fichier `sfx.bin.txt` réunit bout à bout ces sons distincts, repérés par `snd.json` : chacun garde sa licence.
+Un son existe parfois en plusieurs prises (`mg`, `mg_v2`…), sous la même licence. Voix de la v3 : cris réels dont la taille, la durée et les voyelles ont été changées, puis mêlés. Les extraits sous CC-BY-SA 3.0 sont adaptés sous CC-BY-SA 4.0, comme le permet l’article 4(b) de la version 3.0. Le fichier `sfx.bin.txt` réunit bout à bout ces sons distincts, repérés par `snd.json` : chacun garde sa licence.
 
 ### Sources sous CC-BY-SA 3.0
 
@@ -138,6 +140,14 @@ Licence : http://creativecommons.org/licenses/by-sa/3.0/
 - **« rbh city night crickets.wav »**, Richard « RHumphries » Humphries, https://freesound.org/s/1056/, repris de Red Eclipse (« Special permission for relicensing under CC-BY-SA-3.0 have been granted by the author »). Fichiers : nightcrickets. Dans : night_loop.
 - **« Wind.flac »**, Batuhan Bozkurt, https://freesound.org/s/17735/, repris de Red Eclipse (« Special permission for relicensing under CC-BY-SA-3.0 have been granted by the author »). Fichiers : wind. Dans : wind_loop.
 
+### Sources sous CC-BY 4.0
+
+Licence : https://creativecommons.org/licenses/by/4.0/
+
+- **« footstep-concrete.wav »**, swuing, https://freesound.org/s/38873/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3, 4, 5, 6, 7, 8. Dans : horde_loop, march_road_loop.
+- **« helmutscream_short.wav »**, creativeheroes, https://freesound.org/s/84353/, repris de C-Dogs SDL. Fichiers : 0. Dans : agony, charge, clamor_loop, moan, scream2, yell.
+- **« Male_Thijs_loud_scream »**, Than van Nispen (thanvannispen), https://freesound.org/s/9432/, repris de C-Dogs SDL. Fichiers : 1, 2. Dans : agony, charge, clamor_loop, scream1, scream3, yell.
+
 ### Sources sous CC-BY 3.0
 
 Licence : https://creativecommons.org/licenses/by/3.0/
@@ -146,6 +156,7 @@ Licence : https://creativecommons.org/licenses/by/3.0/
 - **« bee-eater.group.cycadas.mp3 »**, Dob « dobroide » Roide, https://freesound.org/s/7292/, repris de Red Eclipse. Fichiers : cycadas. Dans : jungle_loop.
 - **« Bullet_Impact_3 »**, toxicwafflezz, https://freesound.org/s/150839/, repris de C-Dogs SDL. Fichiers : 2. Dans : impact_flesh.
 - **« distant cars.wav » et « near cars.wav »**, fresco, https://freesound.org/s/34522/ et https://freesound.org/s/34523/, et **« sirene_06080401.wav »**, WIM, https://freesound.org/s/26173/, montés par Red Eclipse. Fichiers : distant_cars. Dans : city_loop.
+- **« footstep-grass.wav »**, swuing, https://freesound.org/s/38874/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3. Dans : march_dirt_loop.
 - **« Nightime »**, Mike Koenig, https://soundbible.com/951-Nightime.html, repris de MegaGlest. Fichiers : nightime. Dans : night_loop.
 
 ### Sources du domaine public (CC0 1.0), auteurs cités par courtoisie
@@ -153,19 +164,27 @@ Licence : https://creativecommons.org/licenses/by/3.0/
 Licence : https://creativecommons.org/publicdomain/zero/1.0/
 
 - **Augmentality (Brandon Morris)**, mis en ligne par HaelDB (OpenGameArt) : Spell sounds, proposé en OGA-BY 3.0 ou CC0, utilisé sous CC0. Fichiers : electric-1. Dans : emp, laser_loop, railgun.
-- **bart** (OpenGameArt) : 68 Workshop Sounds, Metal clang sounds, Steam release sounds. Fichiers : clang-2, drill-1, drill-3, hiss-1. Dans : drone_dive, drone_loop, gatling, impact_metal, javelin, minigun_down, minigun_loop, upgrade.
+- **bart** (OpenGameArt) : 68 Workshop Sounds, Metal clang sounds, Steam release sounds. Fichiers : clang-2, drill-1, drill-3, hiss-1. Dans : boom_fall, drone_dive, drone_loop, gatling, impact_metal, javelin, minigun_down, minigun_loop, upgrade.
 - **EZduzziteh** (OpenGameArt) : Squish Sounds Effects, Frog Croaks. Fichiers : frog-1, frog-3, squish-3, squish-4, squish-5. Dans : gore, impact_flesh, jungle_loop.
-- **Kenney**, Impact Sounds, https://kenney.nl. Fichiers : impact-impactPlate_heavy_001, impact-impactPlate_heavy_003. Dans : build.
-- **Kenney**, RPG Audio, https://kenney.nl. Fichiers : cash-1. Dans : sell.
+- **Kenney**, Impact Sounds, https://kenney.nl. Fichiers : impact-footstep_carpet_000, impact-footstep_carpet_001, impact-footstep_carpet_003, impact-footstep_concrete_001, impact-footstep_concrete_002, impact-footstep_concrete_004, impact-footstep_snow_000, impact-footstep_snow_001, impact-footstep_snow_002, impact-footstep_snow_003, impact-footstep_snow_004, impact-impactPlate_heavy_001, impact-impactPlate_heavy_003. Dans : boom_fall, build, horde_loop, march_dirt_loop, march_road_loop, march_sand_loop, march_snow_loop.
+- **Kenney**, RPG Audio, https://kenney.nl. Fichiers : cash-1, cloth1, cloth3, clothBelt, clothBelt2, dropLeather, handleSmallLeather, metalClick, metalLatch. Dans : boom_fall, march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, sell.
+- **Kenney**, Sci-fi Sounds, https://kenney.nl. Fichiers : sci-fi-explosionCrunch_000, sci-fi-explosionCrunch_001, sci-fi-explosionCrunch_002. Dans : boom_echo, boom_giant, boom_sub, fight_loop.
 - **PagDev** (OpenGameArt) : Fireplace Sound loop. Fichiers : campfire-1. Dans : fire_loop.
 - **rakurka**, https://freesound.org/s/187533/, repris de C-Dogs SDL. Fichiers : 0, 2, 4, 7. Dans : ricochet.
 - **Rango Mango** (OpenGameArt) : Solo Seagull Sound Effects. Fichiers : seagull-1, seagull-2, seagull-4. Dans : sea_loop.
 - **rubberduck** (OpenGameArt) : 80 CC0 RPG SFX. Fichiers : chain-2, chain-3, chain-4, squish-2. Dans : body_fall, gore, sell, tracks_loop.
-- **SFX Kit**, Wyzowl, https://github.com/wyzowl/sfx-kit. Fichiers : click-latch-soft, money-coin-drop. Dans : click, coin, error, sell.
+- **rubberduck**, « 100 CC0 SFX #2 », https://opengameart.org/content/100-cc0-sfx-2. Fichiers : thunder-1. Dans : boom_echo, boom_giant.
+- **rubberduck**, « 100 CC0 SFX », https://opengameart.org/content/100-cc0-sfx. Fichiers : ground_slam-3, ground_slam-4. Dans : boom_fall.
+- **rubberduck**, « 80 CC0 creature SFX #2 », https://opengameart.org/content/80-cc0-creture-sfx-2. Fichiers : breath-2. Dans : march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, moan.
+- **rubberduck**, « 80 CC0 creature SFX », https://opengameart.org/content/80-cc0-creature-sfx. Fichiers : breath-1. Dans : march_dirt_loop, march_gravel_loop, march_road_loop, march_sand_loop, march_snow_loop, moan.
+- **SFX Kit**, Wyzowl, https://github.com/wyzowl/sfx-kit. Fichiers : cinematic-slam-massive, cinematic-thunder-big, cinematic-thunder-massive, click-latch-soft, money-coin-drop. Dans : boom_echo, boom_giant, boom_sub, click, coin, error, fight_loop, sell.
 - **shastrocks**, https://freesound.org/s/182119/, repris de C-Dogs SDL. Fichiers : flamer. Dans : flame_loop.
-- **The Free Firearm Sound Library**, Ben Jaszczak, https://opengameart.org/content/the-free-firearm-sound-library (copie : https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) : tirs réels d’AK-47, AR-15, SKS, Mosin-Nagant, Tikka T3, Springfield 1917, Arisaka, Marlin 336 et fusils de calibre 12. Fichiers : B_16P, B_24P, C_28P, C_31P, D_32P, E_25P, I_17P, K_22P, M_21P, M_26P, N_30P, O_21P, U_14P, U_19P, W_29P. Dans : a10_brrt, ac130_105, ac130_25, ac130_40, cannon, cannon_big, emp, enemy_cannon, enemy_mg, enemy_rifle, explosion1, explosion2, explosion_big, explosion_far, gatling, howitzer, impact_metal, javelin, mg, mine, minigun_loop, missile, mortar_out, railgun, ricochet, rocket, sniper.
+- **StarNinjas**, « Crowd Shouting/Speaking Ambience », https://opengameart.org/content/crowd-shoutingspeaking-ambience. Fichiers : crowd-1. Dans : charge, clamor_loop.
+- **The Free Firearm Sound Library**, Ben Jaszczak, https://opengameart.org/content/the-free-firearm-sound-library (copie : https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) : tirs réels d’AK-47, AR-15, SKS, Mosin-Nagant, Tikka T3, Springfield 1917, Arisaka, Marlin 336 et fusils de calibre 12. Fichiers : B_16P, B_24P, C_28P, C_31P, D_32P, E_25P, I_17P, K_22P, M_21P, M_26P, N_30P, O_21P, U_14P, U_19P, W_29P. Dans : a10_brrt, ac130_105, ac130_25, ac130_40, boom_crack, boom_echo, boom_giant, boom_sub, cannon, cannon_big, emp, enemy_cannon, enemy_mg, enemy_rifle, explosion1, explosion2, explosion_big, explosion_far, far_burst, fight_loop, gatling, howitzer, impact_metal, javelin, mg, mine, minigun_loop, missile, mortar_out, railgun, ricochet, rocket, sniper.
 - **TinyWorlds** (OpenGameArt) : cut & peel a pumpkin, boiling water loops. Fichiers : chop_food-2, cooking-1. Dans : gore, laser_loop.
 - **TokyoGeisha** (OpenGameArt) : 58 Random Sound Effects. Fichiers : chain-1. Dans : tracks_loop.
 - **WuxiaScrub** (OpenGameArt) : Helicopter SFX. Fichiers : helicopter-1. Dans : heli_loop.
+- **« Gravel Footsteps »**, Ali_6868, https://freesound.org/people/Ali_6868/packs/21608/, repris de C-Dogs SDL. Fichiers : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Dans : boom_fall, horde_loop, march_dirt_loop, march_gravel_loop, march_sand_loop.
+- **« human male scream multi »**, JohnsonBrandEditing, https://freesound.org/s/173944/, repris de C-Dogs SDL. Fichiers : 3, 4, 5, 6, 7. Dans : agony, charge, clamor_loop, moan, scream1, scream2, scream3, yell.
 
 <!-- /sons -->
