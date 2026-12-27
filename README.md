@@ -10,7 +10,7 @@ Jeu de tower defense en 3D pour iPhone, dans Safari. 50 cartes, 10 théâtres, 1
 2. Partager, puis « Sur l'écran d'accueil », en laissant « Ouvrir comme app web » activé.
 3. Lancer le jeu depuis son icône.
 
-Safari et l'app de l'écran d'accueil ont chacun leur progression. Pour la transférer : Réglages, « Obtenir mon code », puis coller ce code dans les Réglages de l'app et toucher « Restaurer ».
+Safari et l'app de l'écran d'accueil ont chacun leur progression. Pour tout transférer, partie en cours comprise : « Sauvegarde » sur l'écran titre, « Copier mon code », puis dans l'app « Sauvegarde », « Coller un code » et « Restaurer ».
 
 Il faut une connexion : les fichiers sont chargés au fur et à mesure (environ 18 Mo au premier écran, son compris, et 68 Mo pour l'ensemble).
 
