@@ -11,7 +11,7 @@
   "background_color": "#0c100f",
   "theme_color": "#0c100f",
   "icons": [
-    { "src": "jeu-0145de13/assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "jeu-0145de13/assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "jeu-15c7bca5/assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "jeu-15c7bca5/assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
